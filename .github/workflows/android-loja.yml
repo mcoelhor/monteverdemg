@@ -1,0 +1,47 @@
+# Gera o pacote da Google Play (AAB assinado com a chave de upload).
+# Rode em Actions → "App Android (loja)" → Run workflow. O arquivo sai em Artifacts da execução.
+# Segredos necessários (Settings → Secrets and variables → Actions):
+#   ANDROID_KEYSTORE_B64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+name: App Android (loja)
+on:
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: 'Versão que aparece na loja (ex.: 1.0, 1.1)'
+        required: true
+        default: '1.0'
+permissions:
+  contents: read
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync android
+      - name: Prepara a chave de upload
+        env: { KS: '${{ secrets.ANDROID_KEYSTORE_B64 }}' }
+        run: |
+          test -n "$KS" || { echo "Falta o segredo ANDROID_KEYSTORE_B64"; exit 1; }
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/upload.jks"
+      - name: Gera o AAB assinado
+        env:
+          ANDROID_KEYSTORE_PATH: '${{ runner.temp }}/upload.jks'
+          ANDROID_KEYSTORE_PASSWORD: '${{ secrets.ANDROID_KEYSTORE_PASSWORD }}'
+          ANDROID_KEY_ALIAS: '${{ secrets.ANDROID_KEY_ALIAS }}'
+          ANDROID_KEY_PASSWORD: '${{ secrets.ANDROID_KEY_PASSWORD }}'
+          VERSION_CODE: '${{ github.run_number }}'
+          VERSION_NAME: '${{ inputs.versao }}'
+        run: chmod +x android/gradlew && cd android && ./gradlew bundleRelease --no-daemon
+      - run: rm -f "$RUNNER_TEMP/upload.jks"
+        if: always()
+      - uses: actions/upload-artifact@v4
+        with:
+          name: monte-verde-mg-loja-${{ inputs.versao }}-${{ github.run_number }}
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 90
