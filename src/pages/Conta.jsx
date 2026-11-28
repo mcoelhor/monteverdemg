@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { Heart, Route, LogOut, Trash2, Store, ArrowRight, Loader2, Sparkles, ChevronDown, MapPin } from 'lucide-react'
+import { Heart, Route, LogOut, Trash2, Store, ArrowRight, Loader2, Sparkles, ChevronDown, MapPin, Shield } from 'lucide-react'
+import { useSouAdmin } from '../hooks/useSouAdmin'
 import { Layout } from '../components/Layout/Layout'
 import { BotaoGoogle } from '../components/BotaoGoogle'
 import { useConta, nomeDe, fotoDe, sair, apagarConta } from '../lib/conta'
@@ -40,6 +41,7 @@ function Logado({ user }) {
   const { favorites } = useFavorites()
   const [roteiros, setRoteiros] = useState(null)
   const [ehDono, setEhDono] = useState(false)
+  const admin = useSouAdmin()
   const foto = fotoDe(user)
 
   useEffect(() => {
@@ -63,6 +65,14 @@ function Logado({ user }) {
           <p className="truncate text-[14px] text-[var(--leve)]">{user.email}</p>
         </div>
       </section>
+
+      {admin && (
+        <Link to="/bastidores-mv" className="pressiona mt-3 flex min-h-14 items-center gap-3 rounded-[var(--raio)] bg-[var(--musgo)] px-4 text-white">
+          <Shield size={20} className="text-[var(--broto)]" />
+          <span className="flex-1"><span className="block text-[16px] font-semibold">Painel de administração</span><span className="block text-[13px] text-white/75">Lugares, donos, leads, buscas e métricas</span></span>
+          <ArrowRight size={18} className="text-white/70" />
+        </Link>
+      )}
 
       <Link to="/favoritos" className="pressiona mt-3 flex min-h-14 items-center gap-3 rounded-[var(--raio)] bg-[var(--papel)] px-4">
         <Heart size={20} className="text-[#d43c3c]" />

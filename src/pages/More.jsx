@@ -7,6 +7,7 @@ import { linkWhatsApp } from '../lib/track'
 
 const WHATSAPP_GUIA = '5535998480456' // (35) 99848-0456 · Monte Verde MG
 import { useInstalar } from '../hooks/useInstalar'
+import { useSouAdmin } from '../hooks/useSouAdmin'
 
 function Linha({ icon: I, label, onClick, destaque }) {
   return (
@@ -26,11 +27,13 @@ export function More() {
   const CAMPOS = { telefone: 'o telefone', horario: 'o horário', endereco: 'o endereço', fechou: 'fechou de vez' }
   const inicial = lugar ? `Lugar: ${lugar}${campoErrado ? ` · corrigir ${CAMPOS[campoErrado] || campoErrado}` : ''}. Informação certa: ` : ''
   const { nativo } = useInstalar()
+  const admin = useSouAdmin()
   useEffect(() => { if (hash) setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' }), 120) }, [hash])
 
   return (
     <Layout title="Mais">
       <div className="space-y-2 px-5 pt-2">
+        {admin && <Linha icon={Shield} destaque label="Painel de administração" onClick={() => navigate('/bastidores-mv')} />}
         {!nativo && <Linha icon={Download} destaque label="Baixar o app (Android e iPhone)" onClick={() => navigate('/app')} />}
         <Linha icon={UserRound} label="Minha conta (salvar lugares e roteiros)" onClick={() => navigate('/conta')} />
         <Linha icon={Route} label="Meu roteiro" onClick={() => navigate('/roteiro')} />
