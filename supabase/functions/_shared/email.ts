@@ -6,9 +6,10 @@ const CAB = SITE + '/email/cabecalho.jpg'
 const LOGO = SITE + '/marca/logo-horizontal.png'
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!))
 
-export function layout(o: { previa: string; titulo: string; paragrafos: string[]; botao?: { texto: string; url: string }; rodape?: string }) {
+export function layout(o: { previa: string; titulo: string; paragrafos: string[]; botao?: { texto: string; url: string }; botao2?: { texto: string; url: string }; rodape?: string }) {
   const p = o.paragrafos.map(t => `<p style="margin:0 0 14px 0;">${t}</p>`).join('')
-  const b = o.botao ? `<tr><td align="left" style="padding:8px 32px 8px 32px;"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:999px;background:#587660;"><a href="${o.botao.url}" style="display:inline-block;padding:15px 30px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:999px;">${esc(o.botao.texto)}</a></td></tr></table></td></tr>` : ''
+  const pilula = (x: { texto: string; url: string }, fundo: string, cor: string) => `<td style="border-radius:999px;background:${fundo};"><a href="${x.url}" style="display:inline-block;padding:15px 30px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:${cor};text-decoration:none;border-radius:999px;">${esc(x.texto)}</a></td>`
+  const b = o.botao ? `<tr><td align="left" style="padding:8px 32px 8px 32px;"><table role="presentation" cellpadding="0" cellspacing="0"><tr>${pilula(o.botao, '#587660', '#ffffff')}${o.botao2 ? '<td style="width:12px;"></td>' + pilula(o.botao2, '#efe9e1', '#2b2f2a') : ''}</tr></table></td></tr>` : ''
   return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(o.titulo)}</title></head>
 <body style="margin:0;padding:0;background:#f8f6f1;"><div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(o.previa)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f6f1;"><tr><td align="center" style="padding:24px 12px;">

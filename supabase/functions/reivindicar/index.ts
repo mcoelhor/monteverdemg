@@ -5,6 +5,7 @@
 // Nos outros casos fica pendente para o admin aprovar com um clique. Tudo avisado por e-mail com a arte do guia.
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4'
 import { layout, enviar, ADMINS, SITE, esc } from '../_shared/email.ts'
+import { linkDecisao } from '../_shared/link.ts'
 
 const GRATIS = new Set(['gmail.com','googlemail.com','hotmail.com','hotmail.com.br','outlook.com','outlook.com.br','live.com','msn.com','yahoo.com','yahoo.com.br','icloud.com','me.com','uol.com.br','bol.com.br','terra.com.br','ig.com.br','globo.com','r7.com','proton.me','protonmail.com'])
 function dominioDoNegocio(email: string, nome: string) {
@@ -139,9 +140,11 @@ Deno.serve(async (req) => {
     paragrafos: [
       `<b style="color:#2b2f2a;">${negocio}</b><br>${esc(nome)} · ${esc(email)} · WhatsApp ${esc(whats)}`,
       cnpj ? `CNPJ ${esc(cnpj)}: ${esc(cnpjNome || 'sem retorno')} · ${esc(cnpjSituacao || '?')} · ${esc(cnpjMunicipio || '?')} · ${confere === true ? 'nome confere' : confere === false ? 'nome NÃO confere' : 'não conferido'}` : 'Sem CNPJ informado.',
-      liberado ? `Liberado por: ${porDominio ? 'e-mail do domínio do negócio' : 'CNPJ ativo com nome que confere'}. Se algo estiver errado, dá para trocar o dono no painel.` : (temOutroDono ? 'Atenção: este lugar já tem outro dono. Confira os dois lados.' : 'Confira e aprove ou recuse com um clique no painel.'),
+      liberado ? `Liberado por: ${porDominio ? 'e-mail do domínio do negócio' : 'CNPJ ativo com nome que confere'}. Se algo estiver errado, dá para trocar o dono no painel.` : (temOutroDono ? 'Atenção: este lugar já tem outro dono. Confira os dois lados.' : 'Confira os dados e decida pelos botões abaixo.'),
     ],
-    botao: { texto: 'Abrir o painel de donos', url: `${SITE}/bastidores-mv/donos` },
+    ...(liberado || !pedidoId
+      ? { botao: { texto: 'Abrir o painel de donos', url: `${SITE}/bastidores-mv/donos` } }
+      : { botao: { texto: 'Aprovar', url: await linkDecisao(SITE, pedidoId, 'aprovar') }, botao2: { texto: 'Recusar', url: await linkDecisao(SITE, pedidoId, 'recusar') }, rodape: 'Os botões abrem uma página para confirmar. Valem por 7 dias; depois disso, decida pelo painel.' }),
   }))
 
   return json({ ok: true, liberado, negocio: neg.name, cnpj: cnpj ? { nome: cnpjNome, situacao: cnpjSituacao, municipio: cnpjMunicipio, confere } : null }, 200, h)
