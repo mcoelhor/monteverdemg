@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Confirme o novo e-mail</title></head>
+<body style="margin:0;padding:0;background:#f8f6f1;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Confirme o novo endereço de e-mail da sua conta.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8f6f1;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #e6ded6;border-radius:18px;overflow:hidden;">
+<tr><td style="padding:0;"><img src="https://www.monteverdemg.com.br/email/cabecalho.jpg" width="560" alt="Amanhecer na serra com araucárias, neblina e um chalé em Monte Verde" style="display:block;width:100%;height:auto;border:0;"></td></tr>
+<tr><td style="padding:28px 32px 4px 32px;font-family:Georgia,'Times New Roman',serif;">
+<img src="https://www.monteverdemg.com.br/marca/logo-horizontal-escuro.png" width="170" alt="Monte Verde MG" style="display:block;width:170px;height:auto;border:0;margin:0 0 18px 0;">
+<h1 style="margin:0;font-size:28px;line-height:1.2;font-weight:600;color:#2b2f2a;">Confirme o novo e-mail</h1>
+</td></tr>
+<tr><td style="padding:12px 32px 8px 32px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#555b56;">Você pediu para trocar o e-mail da sua conta no <b style="color:#2b2f2a;">Monte Verde MG</b> para <b style="color:#2b2f2a;">{{ .NewEmail }}</b>. Toque no botão abaixo para confirmar.</td></tr>
+<tr><td align="left" style="padding:16px 32px 8px 32px;">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:999px;background:#587660;">
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:15px 30px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none;border-radius:999px;">Confirmar novo e-mail</a>
+</td></tr></table>
+</td></tr>
+<tr><td style="padding:14px 32px 28px 32px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#7b817c;">
+O botão não funcionou? Copie e cole este endereço no navegador:<br><a href="{{ .ConfirmationURL }}" style="color:#587660;word-break:break-all;">{{ .ConfirmationURL }}</a>
+
+</td></tr>
+<tr><td style="padding:18px 32px;background:#f1efe8;border-top:1px solid #e6ded6;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:#7b817c;">
+<b style="color:#2b2f2a;">Monte Verde MG</b> · o guia da vila na serra<br>
+<a href="https://www.monteverdemg.com.br" style="color:#587660;text-decoration:none;">monteverdemg.com.br</a> · WhatsApp (35) 99848-0456<br>
+Você recebeu este e-mail porque ele foi pedido no site com o endereço {{ .Email }}. Se não foi você, é só ignorar.
+</td></tr>
+</table>
+</td></tr></table>
+</body></html>
