@@ -3,6 +3,7 @@
 // Pedido antigo sem conta: manda um convite por e-mail para ele criar a senha.
 // Um dono por vez: se o lugar já tem dono, a aprovação é recusada e o caso vira disputa (Trocar dono no painel).
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4'
+import { layout, enviar, SITE, esc } from '../_shared/email.ts'
 
 const SITES = ['https://monteverdemg.com.br', 'https://www.monteverdemg.com.br', 'http://localhost:5173', 'http://localhost:4173', 'http://127.0.0.1:4173']
 const permitido = (o: string | null) => !!o && (SITES.includes(o) || /^https:\/\/[a-z0-9-]+\.vercel\.app$/.test(o))
@@ -39,16 +40,24 @@ Deno.serve(async (req) => {
   // Só decide pedido que ainda está pendente (evita dupla decisão e corrida entre dois admins)
   if (p.status !== 'pendente') return json({ erro: 'Este pedido já foi decidido.' }, 409, h)
 
+  const { data: negP } = await db.from('businesses').select('name').eq('id', p.business_id).maybeSingle()
+  const nomeNeg = negP?.name || 'seu negócio'
+  const primeiro = esc(String(p.nome_contato || '').split(' ')[0] || 'tudo bem')
   if (acao === 'recusar') {
     await db.from('reivindicacoes').update({ status: 'recusada', decidido_em: new Date().toISOString(), decidido_por: adminId, observacao: String(b.observacao || '').slice(0, 300) }).eq('id', id).eq('status', 'pendente')
+    if (p.email) await enviar(String(p.email), `Sobre seu pedido do ${nomeNeg} · Monte Verde MG`, layout({
+      previa: `Não conseguimos confirmar seu pedido para a página do ${nomeNeg}.`,
+      titulo: 'Não conseguimos confirmar',
+      paragrafos: [`Olá, ${primeiro}! Não conseguimos confirmar que você é responsável pelo <b style="color:#2b2f2a;">${esc(nomeNeg)}</b>, então o pedido não foi aprovado.`, 'Se for engano, responda este e-mail ou chame no WhatsApp do guia com o CNPJ do negócio que a gente resolve.'],
+      botao: { texto: 'Falar com o guia', url: 'https://wa.me/5535998480456' },
+    }))
     return json({ ok: true }, 200, h)
   }
   if (acao !== 'aprovar') return json({ erro: 'acao' }, 400, h)
 
-  // Aprovar exige o admin registrar de qual contato conferiu a prova (número cadastrado, CNPJ, etc.)
-  const contatoConferido = String(b.contato_conferido || '').trim().slice(0, 200)
+  // Observação do admin é opcional (fica registrada no pedido)
+  const contatoConferido = String(b.contato_conferido || '').trim().slice(0, 200) || 'Revisado no painel pelo admin'
   const evidencia = String(b.evidencia || '').trim().slice(0, 300)
-  if (contatoConferido.length < 3) return json({ erro: 'Informe de qual contato você conferiu a prova antes de aprovar.' }, 400, h)
 
   // Ninguém aprova o próprio pedido
   if (p.user_id && adminId && p.user_id === adminId) return json({ erro: 'Você não pode aprovar o seu próprio pedido.' }, 403, h)
@@ -90,5 +99,12 @@ Deno.serve(async (req) => {
   }
   await db.from('businesses').update({ verified_at: agora }).eq('id', p.business_id)
   await db.from('reivindicacoes').update({ user_id: userId }).eq('id', id)
+  if (!convite) await enviar(email, `Sua página do ${nomeNeg} está liberada · Monte Verde MG`, layout({
+    previa: `Pronto! Você já pode editar a página do ${nomeNeg} no guia.`,
+    titulo: 'Sua página está liberada',
+    paragrafos: [`Olá, ${primeiro}! Confirmamos que você é responsável pelo <b style="color:#2b2f2a;">${esc(nomeNeg)}</b>.`, 'A partir de agora você pode colocar fotos, cardápio, horários e promoções. Tudo aparece na hora para quem procura onde ir em Monte Verde.'],
+    botao: { texto: 'Editar minha página', url: `${SITE}/meu-negocio` },
+    rodape: 'Dica: páginas com fotos e horário atualizado recebem muito mais cliques em "Como chegar" e WhatsApp.',
+  }))
   return json({ ok: true, email, convite }, 200, h)
 })

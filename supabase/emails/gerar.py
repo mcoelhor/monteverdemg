@@ -1,7 +1,7 @@
 # Gera os modelos de e-mail do Supabase Auth (HTML de e-mail: tabelas e estilos inline).
 SITE = 'https://www.monteverdemg.com.br'
 CAB = SITE + '/email/cabecalho.jpg'
-LOGO = SITE + '/marca/logo-horizontal-escuro.png'
+LOGO = SITE + '/marca/logo-horizontal.png'
 
 def layout(previa, titulo, texto, botao, rodape_extra=''):
     return f'''<!DOCTYPE html>

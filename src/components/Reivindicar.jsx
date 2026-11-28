@@ -7,21 +7,16 @@ import { chamarComLogin } from '../lib/funcoes'
 const campo = 'mt-1.5 w-full rounded-2xl bg-[var(--nevoa)] px-4 py-3.5 text-[16px]'
 
 /** Mostra o código e o atalho para mandar pelo WhatsApp do negócio. */
-export function CodigoConfirmacao({ codigo, negocio, whatsappGuia, escuro = true }) {
-  const texto = `Código ${codigo}: sou responsável por ${negocio} no Monte Verde MG.`
+export function CodigoConfirmacao({ negocio, liberado = false, escuro = true }) {
   return (
     <div className={`rounded-[var(--raio)] p-5 ${escuro ? 'bg-[var(--araucaria)] text-white' : 'bg-[var(--papel)]'}`}>
-      <p className={`text-[15px] ${escuro ? 'text-white/80' : 'text-[var(--leve)]'}`}>{negocio} · código de confirmação</p>
-      <p className={`num mt-1 text-[40px] font-extrabold tracking-[0.08em] ${escuro ? 'text-[var(--broto)]' : 'text-[var(--musgo)]'}`}>{codigo}</p>
-      {whatsappGuia ? (
-        <>
-          <p className={`mt-2 text-[15px] leading-relaxed ${escuro ? 'text-white/85' : 'text-[var(--leve)]'}`}>Mande este código <b>pelo WhatsApp do seu negócio</b> (o número que está no guia). Assim confirmamos que é você.</p>
-          <a href={`https://wa.me/${whatsappGuia}?text=${encodeURIComponent(texto)}`} target="_blank" rel="noopener noreferrer" className={`botao mt-4 w-full ${escuro ? 'botao-broto' : 'botao-wa'}`}><MessageCircle size={18} />Enviar código pelo WhatsApp</a>
-        </>
-      ) : (
-        <p className={`mt-2 text-[15px] leading-relaxed ${escuro ? 'text-white/85' : 'text-[var(--leve)]'}`}>Vamos chamar no WhatsApp cadastrado do negócio e pedir este código.</p>
-      )}
-      <p className={`mt-3 text-[14px] leading-relaxed ${escuro ? 'text-white/65' : 'text-[var(--leve)]'}`}>Confirmado o código, o negócio aparece aqui na sua conta e você já pode editar e colocar fotos.</p>
+      <p className={`text-[15px] ${escuro ? 'text-white/80' : 'text-[var(--leve)]'}`}>{negocio}</p>
+      <p className={`mt-1 text-[24px] font-extrabold leading-tight ${escuro ? 'text-[var(--broto)]' : 'text-[var(--musgo)]'}`}>{liberado ? 'Página liberada!' : 'Pedido em análise'}</p>
+      <p className={`mt-2 text-[15px] leading-relaxed ${escuro ? 'text-white/85' : 'text-[var(--leve)]'}`}>
+        {liberado
+          ? 'Confirmamos que você é responsável pelo negócio. Ele já aparece na sua conta: coloque fotos, horários e cardápio.'
+          : 'Vamos conferir os dados e você recebe um e-mail assim que a página for liberada, normalmente em até 1 dia útil.'}
+      </p>
     </div>
   )
 }
@@ -51,7 +46,7 @@ export function Reivindicar({ onPedido }) {
         <EscolheNegocio valor={neg} onChange={setNeg} />
         <div><label className="block text-[15px] font-bold" htmlFor="rn">Seu nome</label><input id="rn" required value={f.nome_contato} onChange={set('nome_contato')} autoComplete="name" className={campo} /></div>
         <div><label className="block text-[15px] font-bold" htmlFor="rw">Seu WhatsApp com DDD</label><input id="rw" required inputMode="tel" autoComplete="tel" value={f.whatsapp} onChange={set('whatsapp')} placeholder="(35) 9 9999-9999" className={campo} /></div>
-        <div><label className="block text-[15px] font-bold" htmlFor="rc">CNPJ <span className="font-medium text-[var(--leve)]">(opcional, acelera a verificação)</span></label><input id="rc" inputMode="numeric" value={f.cnpj} onChange={set('cnpj')} placeholder="00.000.000/0001-00" className={campo} /></div>
+        <div><label className="block text-[15px] font-bold" htmlFor="rc">CNPJ <span className="font-medium text-[var(--leve)]">(com ele a página é liberada na hora)</span></label><input id="rc" inputMode="numeric" value={f.cnpj} onChange={set('cnpj')} placeholder="00.000.000/0001-00" className={campo} /></div>
         <input tabIndex={-1} aria-hidden="true" value={f.site_url} onChange={set('site_url')} className="absolute -left-[9999px] h-0 w-0" />
       </div>
       {msg && <p className="mt-4 text-[15px] font-semibold text-[var(--sos)]" role="alert">{msg}</p>}

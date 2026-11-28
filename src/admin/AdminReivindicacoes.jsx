@@ -21,14 +21,12 @@ function Pedido({ p, onMudou }) {
   const [conf, setConf] = useState('')
   let wa = (p.whatsapp || '').replace(/\D/g, ''); if (wa.length === 10 || wa.length === 11) wa = '55' + wa
   const nome = p.businesses?.name || '?'
-  const msgPedido = `Olá, ${p.nome_contato.split(' ')[0]}! Aqui é do Monte Verde MG. Recebemos seu pedido de acesso a ${nome}. Para confirmar, responda com o código que apareceu na tela, pelo WhatsApp do negócio.`
   const msgAcesso = acesso ? `Pronto, ${p.nome_contato.split(' ')[0]}! ${nome} já está ligado à sua conta no Monte Verde MG. Entre em monteverdemg.com.br/meu-negocio com o e-mail ${acesso.email}${acesso.convite ? ' (mandamos um convite para você criar a senha)' : ''} e edite horário, fotos e contatos.` : ''
 
   async function decidir(acao) {
-    if (acao === 'aprovar' && conf.trim().length < 3) { setErro('Antes de aprovar, escreva de qual contato você conferiu a prova (ex.: WhatsApp do pedido, telefone do guia, CNPJ).'); return }
     setEnviando(true); setErro('')
     try {
-      const d = await chamar({ acao, id: p.id, contato_conferido: conf.trim(), evidencia: '' })
+      const d = await chamar({ acao, id: p.id, contato_conferido: conf.trim(), evidencia: '', observacao: conf.trim() })
       if (acao === 'aprovar') setAcesso({ email: d.email, convite: d.convite })
       onMudou()
     } catch (e) { setErro(e.message) }
@@ -41,7 +39,7 @@ function Pedido({ p, onMudou }) {
         <div className="min-w-0">
           <p className="text-[16px] font-bold leading-tight">{nome}</p>
           <p className="text-[13px] text-[#626a63]">{p.nome_contato} · {p.whatsapp} · {p.email}{p.user_id ? ' · e-mail confirmado' : ''}</p>
-          <p className="text-[12px] text-[#8a918b]">{data(p.criado_em)} · código <b className="num">{p.codigo}</b></p>
+          <p className="text-[12px] text-[#8a918b]">{data(p.criado_em)}</p>
         </div>
         <span className={`shrink-0 rounded-full px-2.5 py-1 text-[12px] font-bold ${p.status === 'verificada' ? 'bg-[#dcefdc] text-[#1d5f31]' : p.status === 'recusada' ? 'bg-[#f2e1dd] text-[#8a3b2e]' : 'bg-[#f3e8cc] text-[#6e5208]'}`}>{p.status}</span>
       </div>
@@ -51,18 +49,17 @@ function Pedido({ p, onMudou }) {
         </p>
       )}
       {p.status === 'pendente' && (
-        <input value={conf} onChange={e => setConf(e.target.value)} placeholder="Conferi que a prova veio de… (nº do WhatsApp, telefone do guia, CNPJ)" className="mt-3 w-full rounded-xl bg-[var(--creme)] px-3 py-2.5 text-sm" />
+        <input value={conf} onChange={e => setConf(e.target.value)} placeholder="Observação (opcional): por que aprovou ou recusou" className="mt-3 w-full rounded-xl bg-[var(--creme)] px-3 py-2.5 text-sm" />
       )}
       {p.status === 'pendente' && (
         <div className="mt-2 flex flex-wrap gap-2">
-          {wa.length >= 12 && <a href={`https://wa.me/${wa}?text=${encodeURIComponent(msgPedido)}`} target="_blank" rel="noopener noreferrer" className="botao botao-wa h-10 min-h-0 flex-1 text-[14px]"><MessageCircle size={15} />Pedir o código</a>}
-          <button disabled={enviando} onClick={() => decidir('aprovar')} className="botao botao-pri h-10 min-h-0 flex-1 text-[14px]"><Check size={15} />Código confere: aprovar</button>
+          <button disabled={enviando} onClick={() => decidir('aprovar')} className="botao botao-pri h-10 min-h-0 flex-1 text-[14px]"><Check size={15} />Aprovar</button>
           <button disabled={enviando} onClick={() => decidir('recusar')} className="botao botao-sec h-10 min-h-0 px-3 text-[14px]"><X size={15} />Recusar</button>
         </div>
       )}
       {acesso && (
         <div className="mt-3 rounded-xl bg-[var(--creme)] p-3">
-          <p className="text-[13px] font-bold">Aprovado. O dono já vê o negócio na conta dele. Se quiser, avise pelo WhatsApp:</p>
+          <p className="text-[13px] font-bold">Aprovado. O dono recebeu um e-mail e já vê o negócio na conta dele. Se quiser, avise também pelo WhatsApp:</p>
           <textarea readOnly rows={4} value={msgAcesso} className="mt-1 w-full rounded-xl bg-white p-2 text-[12px]" onFocus={e => e.target.select()} />
           {wa.length >= 12 && <a href={`https://wa.me/${wa}?text=${encodeURIComponent(msgAcesso)}`} target="_blank" rel="noopener noreferrer" className="botao botao-wa mt-2 h-10 min-h-0 w-full text-[14px]"><MessageCircle size={15} />Enviar acesso</a>}
         </div>

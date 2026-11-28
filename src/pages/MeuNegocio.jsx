@@ -149,12 +149,12 @@ function CriarSenha({ user, onPronto }) {
 function LigarNegocio({ pedidos, onMudou, onFechar }) {
   const [opcao, setOpcao] = useState('')
   const [resp, setResp] = useState(null)
-  const pend = (pedidos || []).filter(p => p.status === 'pendente' && p.codigo !== resp?.codigo)
+  const pend = (pedidos || []).filter(p => p.status === 'pendente' && p.businesses?.name !== resp?.negocio)
   return (
     <div className="px-5">
-      {pend.map(p => <div key={p.id} className="mb-4"><CodigoConfirmacao codigo={p.codigo} negocio={p.businesses?.name || 'seu negócio'} whatsappGuia={p.whatsapp_guia} /></div>)}
+      {pend.map(p => <div key={p.id} className="mb-4"><CodigoConfirmacao negocio={p.businesses?.name || 'seu negócio'} /></div>)}
       {resp ? (
-        <CodigoConfirmacao codigo={resp.codigo} negocio={resp.negocio} whatsappGuia={resp.whatsapp_guia} />
+        <CodigoConfirmacao negocio={resp.negocio} liberado={resp.liberado} />
       ) : (
         <>
           <h2 className="text-[22px] font-extrabold tracking-[-0.03em]">{pend.length ? 'Outro negócio?' : 'Qual é o seu negócio?'}</h2>
