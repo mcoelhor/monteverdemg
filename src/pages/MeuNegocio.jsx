@@ -305,12 +305,15 @@ function Editor({ negocio, onSalvo }) {
     supabase.rpc('meu_relatorio', { p_business: negocio.id, dias: 30 }).then(({ data }) => setRel(Object.fromEntries((data || []).map(r => [r.kind, Number(r.total)]))))
   }, [negocio.id])
 
+  const [erroMsg, setErroMsg] = useState('')
+  // Aceita link digitado sem https:// (www.site.com.br) ou com http://: corrige para https://
+  const link = v => { const t = String(v || '').trim(); if (!t) return ''; if (/^https:\/\//i.test(t)) return t; if (/^http:\/\//i.test(t)) return 'https://' + t.slice(7); return /\./.test(t) && !/\s/.test(t) ? 'https://' + t.replace(/^\/+/, '') : t }
   async function salvar() {
-    setEstado('salvando')
+    setEstado('salvando'); setErroMsg('')
     const hours = Object.fromEntries(Object.entries(b.hours).filter(([, v]) => String(v).trim()).map(([k, v]) => [k, String(v).trim().toLowerCase()]))
-    const p = { description: b.description, whatsapp: String(b.whatsapp || '').replace(/\D/g, ''), phone: b.phone, phone2: b.phone2, instagram: b.instagram, website: b.website, email: b.email, address: b.address, open_24h: b.open_24h, hours: Object.keys(hours).length ? hours : null, amenities: b.amenities || [], cardapio_url: b.cardapio_url || '' }
+    const p = { description: b.description, whatsapp: String(b.whatsapp || '').replace(/\D/g, ''), phone: b.phone, phone2: b.phone2, instagram: b.instagram, website: link(b.website), email: b.email, address: b.address, open_24h: b.open_24h, hours: Object.keys(hours).length ? hours : null, amenities: b.amenities || [], cardapio_url: link(b.cardapio_url) }
     const { error } = await supabase.rpc('editar_meu_negocio', { p_business: negocio.id, p })
-    if (error) { setEstado('erro'); return }
+    if (error) { setErroMsg(/cardápio|https/i.test(error.message) ? 'O link do cardápio está incompleto. Coloque o endereço inteiro, começando com https://, ou deixe o campo em branco.' : /permiss/i.test(error.message) ? 'Sua conta não tem permissão para editar este lugar. Fale com a gente pelo WhatsApp.' : ''); setEstado('erro'); return }
     carregarLugares(true)
     setEstado('ok'); setTimeout(() => setEstado(''), 2500)
     onSalvo?.()
@@ -377,7 +380,7 @@ function Editor({ negocio, onSalvo }) {
       <button onClick={salvar} disabled={estado === 'salvando'} className="botao botao-pri mt-8 h-14 w-full text-[17px]">
         {estado === 'salvando' ? <Loader2 size={18} className="animate-spin" /> : estado === 'ok' ? <><Check size={18} />Salvo</> : 'Salvar alterações'}
       </button>
-      {estado === 'erro' && <p className="mt-2 text-[15px] font-semibold text-[var(--sos)]">Não foi possível salvar. Tente de novo.</p>}
+      {estado === 'erro' && <p className="mt-2 text-[15px] font-semibold text-[var(--sos)]">{erroMsg || 'Não foi possível salvar. Tente de novo.'}</p>}
       <p className="mt-3 text-[14px] text-[var(--leve)]">Nome, categoria e plano são alterados pelo guia: fale com a gente pelo WhatsApp.</p>
     </div>
   )
