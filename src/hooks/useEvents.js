@@ -26,7 +26,20 @@ function janela(filter) {
   return [hoje, null]
 }
 
-const ajusta = e => ({ ...e, image: e.image_url || '', website: e.link || '' })
+// Sem imagem própria, o evento ganha uma capa ilustrada do portal (public/eventos, feitas em ferramentas/eventos/capas.py)
+const CAPAS = ['festival', 'musica', 'cultura', 'gastronomia', 'feiras', 'turismo']
+export function capaEvento(e) {
+  const t = `${e.title} ${e.description || ''}`.toLowerCase()
+  if (/natal|noel|natalin|papai/.test(t)) {
+    if (/cantata|coral|música|musica|show/.test(t)) return '/eventos/natal-cantata.webp'
+    if (/desfile|contação|contacao|histórias|luzes|parada/.test(t)) return '/eventos/natal-desfile.webp'
+    if (/espetáculo|espetaculo|teatro|peça/.test(t)) return '/eventos/natal-espetaculo.webp'
+    return '/eventos/natal-luzes.webp'
+  }
+  if (/espetáculo|espetaculo|teatro/.test(t)) return '/eventos/natal-espetaculo.webp'
+  return `/eventos/${CAPAS.includes(e.category) ? e.category : 'festival'}.webp`
+}
+const ajusta = e => ({ ...e, image: e.image_url || capaEvento(e), website: e.link || '' })
 
 export function useEvents({ filter, category } = {}) {
   const [events, setEvents] = useState([])

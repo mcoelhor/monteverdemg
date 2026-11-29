@@ -47,6 +47,7 @@ const recentes = new Map()
 export function registrar(kind, { businessId = null, term = '', results = -1 } = {}) {
   if (/bot|crawl|spider|preview|headless/i.test(navigator.userAgent)) return
   if (localStorage.getItem('mv_equipe') === '1') return // equipe não infla os números
+  try { if (businessId && JSON.parse(localStorage.getItem('mv_dono') || '[]').includes(businessId)) return } catch { /* */ } // dono na própria página
   const chave = `${kind}|${businessId}|${term}`
   const agora = Date.now()
   if (kind !== 'busca' && agora - (recentes.get(chave) || 0) < 30 * 60 * 1000) return

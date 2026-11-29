@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { MessageCircle, X } from 'lucide-react'
 import { AdminLayout } from './AdminLayout'
@@ -49,6 +49,92 @@ function Relatorio({ r, dias, onClose }) {
 
 const NOMES = { '/': 'Início', '/mapa': 'Mapa', '/categorias': 'Explorar', '/busca': 'Busca', '/roteiro': 'Roteiro', '/concierge': 'Concierge', '/uteis': 'Úteis', '/sos': 'Emergência', '/trilhas': 'Trilhas', '/ofertas': 'Ofertas', '/eventos': 'Eventos', '/favoritos': 'Salvos', '/mais': 'Mais', '/anuncie': 'Anuncie', '/meu-negocio': 'Meu negócio', '/totem': 'Totem', '/app': 'Baixar o app' }
 const nomePagina = p => NOMES[p] || (p.startsWith('/estabelecimento/') ? 'Lugar: ' + p.slice(17) : p.startsWith('/categoria/') ? 'Categoria: ' + p.slice(11) : p.startsWith('/trilhas/') ? 'Trilha: ' + p.slice(9) : p)
+
+const TIPOS = { visita: 'Visita', view: 'Abriu lugar', whatsapp: 'WhatsApp', tel: 'Ligação', rota: 'Rota', busca: 'Busca', parceiro: 'Parceiro', cupom: 'Oferta', site: 'Site', instagram: 'Instagram', compartilhar: 'Compartilhou', lead: 'Lead', pagina: 'Página' }
+const COR = { whatsapp: 'bg-[#e3f4e8] text-[#1d7a3a]', tel: 'bg-[#e6eefb] text-[#2b56a8]', rota: 'bg-[#fbefdf] text-[#9a5b12]', lead: 'bg-[#f6e3ef] text-[#8f2f6b]' }
+const quando = t => new Date(t).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+
+/** Lista de cada clique por trás de um número do painel. */
+function Detalhe({ titulo, kinds, dias, onClose }) {
+  const [linhas, setLinhas] = useState(null)
+  const [modo, setModo] = useState('lista')
+  useEffect(() => {
+    let vivo = true
+    ;(async () => {
+      let q = supabase.from('interactions').select('id,kind,business_id,term,source,path,visitor,created_at').gte('created_at', desde(dias)).order('created_at', { ascending: false }).limit(1000)
+      if (kinds) q = q.in('kind', kinds)
+      const { data } = await q
+      const ids = [...new Set((data || []).map(r => r.business_id).filter(Boolean))]
+      let nomes = {}
+      if (ids.length) {
+        const { data: bs } = await supabase.from('businesses').select('id,name,slug').in('id', ids)
+        nomes = Object.fromEntries((bs || []).map(b => [b.id, b]))
+      }
+      // um número curto por aparelho, para ver quem é o mesmo
+      const ap = {}; let n = 0
+      for (const r of [...(data || [])].reverse()) if (r.visitor && !ap[r.visitor]) ap[r.visitor] = ++n
+      if (vivo) setLinhas((data || []).map(r => ({ ...r, lugar: nomes[r.business_id], aparelho: ap[r.visitor] })))
+    })()
+    return () => { vivo = false }
+  }, [kinds, dias])
+
+  const porLugar = useMemo(() => {
+    if (!linhas) return []
+    const m = new Map()
+    for (const r of linhas) {
+      const k = r.lugar?.name || (r.kind === 'busca' ? `“${r.term}”` : r.kind === 'visita' ? `Origem: ${r.term || r.source}` : nomePagina(r.term || r.path || '—'))
+      const o = m.get(k) || { nome: k, vezes: 0, aparelhos: new Set() }
+      o.vezes++; o.aparelhos.add(r.visitor); m.set(k, o)
+    }
+    return [...m.values()].sort((a, b) => b.vezes - a.vezes)
+  }, [linhas])
+
+  return (
+    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/40 p-3" onClick={onClose}>
+      <div className="entra flex max-h-[88vh] w-full max-w-[560px] flex-col rounded-3xl bg-white p-5" onClick={e => e.stopPropagation()}>
+        <div className="flex items-start justify-between gap-2">
+          <div><h3 className="text-lg font-bold">{titulo}</h3><p className="text-xs text-[#626a63]">{linhas ? `${linhas.length} registros` : 'Carregando…'} · cada “aparelho nº” é o mesmo celular no mesmo dia</p></div>
+          <button onClick={onClose} className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--creme)]" aria-label="Fechar"><X size={16} /></button>
+        </div>
+        <div className="mt-3 flex gap-1.5">
+          <button onClick={() => setModo('lista')} className={`chip ${modo === 'lista' ? 'ativo' : ''}`}>Um a um</button>
+          <button onClick={() => setModo('lugar')} className={`chip ${modo === 'lugar' ? 'ativo' : ''}`}>Agrupado</button>
+        </div>
+        <div className="mt-2 min-h-0 flex-1 overflow-y-auto">
+          {!linhas ? <div className="esqueleto h-40 rounded-xl" /> : linhas.length === 0 ? <p className="py-6 text-center text-sm text-[#626a63]">Nada no período.</p> : modo === 'lugar' ? (
+            <ul className="divide-y divide-black/5">
+              {porLugar.map(g => (
+                <li key={g.nome} className="flex items-center gap-3 py-2 text-sm">
+                  <span className="min-w-0 flex-1 truncate font-semibold">{g.nome}</span>
+                  <span className="num text-[#626a63]">{g.aparelhos.size} {g.aparelhos.size === 1 ? 'aparelho' : 'aparelhos'}</span>
+                  <span className="num w-10 text-right font-bold text-[var(--verde)]">{g.vezes}×</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <ul className="divide-y divide-black/5">
+              {linhas.map(r => (
+                <li key={r.id} className="py-2 text-sm">
+                  <div className="flex items-center gap-2">
+                    <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${COR[r.kind] || 'bg-[var(--creme)] text-[#4b524c]'}`}>{TIPOS[r.kind] || r.kind}</span>
+                    <span className="min-w-0 flex-1 truncate font-semibold">
+                      {r.lugar ? <a href={`/estabelecimento/${r.lugar.slug}`} target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline">{r.lugar.name}</a>
+                        : r.kind === 'busca' ? `“${r.term}” · ${r.results < 0 ? '' : r.results + ' resultados'}`
+                        : r.kind === 'visita' ? `Chegou por: ${r.term || r.source}`
+                        : nomePagina(r.term || r.path || '')}
+                    </span>
+                    <span className="num shrink-0 text-xs text-[#8a918b]">{quando(r.created_at)}</span>
+                  </div>
+                  <p className="mt-0.5 truncate text-[11px] text-[#8a918b]">aparelho nº {r.aparelho || '?'} · origem {r.source || '—'}{r.path && r.kind !== 'pagina' ? ` · na página ${nomePagina(r.path)}` : ''}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
 
 /** Audiência: pessoas por dia (barras), páginas mais vistas, totem e app. */
 function Audiencia({ dias }) {
@@ -102,6 +188,8 @@ export function AdminDashboard() {
   const [vazias, setVazias] = useState([])
   const [origens, setOrigens] = useState(null)
   const [aberto, setAberto] = useState(null)
+  const [det, setDet] = useState(null)
+  const ver = (titulo, kinds) => () => setDet({ titulo, kinds })
 
   useEffect(() => {
     let vivo = true
@@ -116,9 +204,10 @@ export function AdminDashboard() {
       supabase.rpc('origens', { dias }),
       contar('visita', dias),
       contar('cupom', dias),
-    ]).then(([view, wa, tel, rota, busca, parc, leads, lugares, rk, bv, og, visitas, cupons]) => {
+      contar(['site', 'instagram', 'compartilhar'], dias),
+    ]).then(([view, wa, tel, rota, busca, parc, leads, lugares, rk, bv, og, visitas, cupons, outros]) => {
       if (!vivo) return
-      setK({ view, wa, tel, rota, busca, parc, visitas, cupons, leads: leads.count || 0, lugares: lugares.count || 0 })
+      setK({ view, wa, tel, rota, busca, parc, visitas, cupons, outros, leads: leads.count || 0, lugares: lugares.count || 0 })
       setRank(rk.data || [])
       setVazias((bv.data || []).slice(0, 8))
       setOrigens(og.data || [])
@@ -133,16 +222,18 @@ export function AdminDashboard() {
       </div>
 
       <div className="grid grid-cols-2 gap-2">
-        <Kpi rotulo="Visitas" valor={k.visitas} sub="uma por aparelho por dia" />
+        <Kpi rotulo="Visitas" valor={k.visitas} sub="uma por aparelho por dia · ver origens" onClick={ver('Visitas', ['visita'])} />
         <Kpi rotulo="Leads aguardando" valor={k.leads} sub="toque para responder" onClick={() => navigate('/bastidores-mv/leads')} />
-        <Kpi rotulo="Contatos gerados" valor={k.wa == null ? null : k.wa + k.tel + k.rota} sub="WhatsApp + ligação + rota" />
-        <Kpi rotulo="Visitas a lugares" valor={k.view} />
-        <Kpi rotulo="Buscas" valor={k.busca} onClick={() => navigate('/bastidores-mv/buscas')} />
-        <Kpi rotulo="WhatsApp" valor={k.wa} />
-        <Kpi rotulo="Ligações" valor={k.tel} />
-        <Kpi rotulo="Ofertas usadas" valor={k.cupons} sub="mostradas no balcão" />
-        <Kpi rotulo="Cliques nos parceiros" valor={k.parc} sub="Toca + Construtora" />
+        <Kpi rotulo="Contatos gerados" valor={k.wa == null ? null : k.wa + k.tel + k.rota} sub="WhatsApp + ligação + rota" onClick={ver('Contatos gerados', ['whatsapp', 'tel', 'rota'])} />
+        <Kpi rotulo="Visitas a lugares" valor={k.view} sub="quais páginas abriram" onClick={ver('Visitas a lugares', ['view'])} />
+        <Kpi rotulo="Buscas" valor={k.busca} onClick={ver('Buscas', ['busca'])} />
+        <Kpi rotulo="WhatsApp" valor={k.wa} onClick={ver('WhatsApp', ['whatsapp'])} />
+        <Kpi rotulo="Ligações" valor={k.tel} onClick={ver('Ligações', ['tel'])} />
+        <Kpi rotulo="Ofertas usadas" valor={k.cupons} sub="mostradas no balcão" onClick={ver('Ofertas usadas', ['cupom'])} />
+        <Kpi rotulo="Cliques nos parceiros" valor={k.parc} sub="Toca + Construtora" onClick={ver('Cliques nos parceiros', ['parceiro'])} />
+        <Kpi rotulo="Site, Instagram e compartilhar" valor={k.outros} onClick={ver('Site, Instagram e compartilhar', ['site', 'instagram', 'compartilhar'])} />
         <Kpi rotulo="Lugares ativos" valor={k.lugares} onClick={() => navigate('/bastidores-mv/empresas')} />
+        <Kpi rotulo="Tudo o que aconteceu" valor="Ver" sub="cada clique e página, em ordem" onClick={ver('Tudo o que aconteceu', null)} />
       </div>
 
       <Audiencia dias={dias} />
@@ -193,6 +284,7 @@ export function AdminDashboard() {
         </section>
       )}
 
+      {det && <Detalhe {...det} dias={dias} onClose={() => setDet(null)} />}
       {aberto && <Relatorio r={aberto} dias={dias} onClose={() => setAberto(null)} />}
     </AdminLayout>
   )

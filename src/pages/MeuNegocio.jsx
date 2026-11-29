@@ -423,6 +423,8 @@ export function MeuNegocio() {
     ])
     const l = (donos || []).map(x => x.businesses).filter(Boolean)
     const wg = (cfg?.valor || '').replace(/\D/g, '')
+    // os cliques do dono na própria página não entram nas estatísticas
+    try { if (l.length) localStorage.setItem('mv_dono', JSON.stringify(l.map(x => x.id))) } catch { /* */ }
     setMeus(l); setPedidos((peds || []).map(p => ({ ...p, whatsapp_guia: wg })))
     setAtivo(a => (abrirId && l.find(x => x.id === abrirId)) || (a && l.find(x => x.id === a.id)) || l[0] || null)
     if (abrirId) setAdicionando(false)
