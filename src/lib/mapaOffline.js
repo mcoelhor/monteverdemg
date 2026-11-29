@@ -124,4 +124,30 @@ export function sincronizar({ forcar = false } = {}) {
   return checando
 }
 
+/** Último problema ao abrir/desenhar o mapa salvo (aparece no painel para diagnóstico). */
+const ERRO = 'mv-mapas-erro'
+export function anotarErro(onde, e) {
+  try { localStorage.setItem(ERRO, JSON.stringify({ onde, msg: String(e?.message || e).slice(0, 200), em: new Date().toISOString() })) } catch { /* */ }
+}
+export function ultimoErro() { try { return JSON.parse(localStorage.getItem(ERRO) || 'null') } catch { return null } }
+
+/** Confere cada pacote salvo: se o arquivo ainda está no aparelho e se abre. Funciona sem internet. */
+export async function testar() {
+  const i = instalados(), res = []
+  if (!Object.keys(i).length) return [{ id: '-', ok: false, msg: 'Nenhum pacote salvo neste aparelho.' }]
+  for (const id of Object.keys(i)) {
+    try {
+      const c = await caches.open(CACHE)
+      const r = await c.match(chave(id))
+      if (!r) { res.push({ id, ok: false, msg: 'arquivo não está mais no aparelho (o sistema pode ter apagado)' }); continue }
+      const tam = (await r.clone().blob()).size
+      abertos.delete(id)
+      const p = await abrir(id)
+      const h = await p.getHeader()
+      res.push({ id, ok: true, msg: `abre normal · ${mb(tam)} · zoom ${h.minZoom}–${h.maxZoom}` })
+    } catch (e) { res.push({ id, ok: false, msg: String(e?.message || e).slice(0, 160) }) }
+  }
+  return res
+}
+
 export const mb = b => (b / 1048576).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' MB'

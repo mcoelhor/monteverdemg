@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Download, Check, Trash2, WifiOff, X, RefreshCw } from 'lucide-react'
-import { manifesto, baixar, remover, suportado, mb, sincronizar } from '../lib/mapaOffline'
+import { manifesto, baixar, remover, suportado, mb, sincronizar, testar, ultimoErro } from '../lib/mapaOffline'
 import { usePacotes, useOnline } from './MapaBase'
 
 /** Lista dos pacotes: baixar, ver se está em dia, remover. */
@@ -11,6 +11,7 @@ export function PacotesMapa() {
   const [m, setM] = useState(null)
   const [erro, setErro] = useState('')
   const [prog, setProg] = useState({})
+  const [teste, setTeste] = useState(null)
 
   useEffect(() => {
     if (!online) return
@@ -69,6 +70,14 @@ export function PacotesMapa() {
         Ruas, estradas e os lugares do guia aparecem sem internet. Com conexão, o mapa se atualiza sozinho.
         Dados © OpenStreetMap (ODbL). Rotas continuam pelo app de navegação.
       </p>
+      {Object.keys(pacotes).length > 0 && (
+        <div className="rounded-[12px] bg-white/70 p-3 text-xs leading-relaxed">
+          <button onClick={async () => { setTeste([{ id: '…', ok: true, msg: 'conferindo…' }]); setTeste(await testar()) }} className="font-semibold text-[var(--musgo)] underline">Testar o mapa salvo</button>
+          {teste?.map(t => <p key={t.id} className={t.ok ? 'text-[var(--musgo)]' : 'text-red-700'}>{t.ok ? '✓' : '✗'} {t.id}: {t.msg}</p>)}
+          {teste && ultimoErro() && <p className="text-red-700">Último problema ({ultimoErro().onde}, {new Date(ultimoErro().em).toLocaleString('pt-BR')}): {ultimoErro().msg}</p>}
+          {teste && <p className="text-[var(--leve)]">Sem internet agora: {navigator.onLine ? 'não' : 'sim'} · {navigator.userAgent.match(/Chrome\/[\d]+/)?.[0] || ''}</p>}
+        </div>
+      )}
       {Object.keys(pacotes).length > 0 && online && (
         <button onClick={() => sincronizar({ forcar: true })} className="text-xs font-semibold text-[var(--musgo)] underline">Procurar atualização agora</button>
       )}

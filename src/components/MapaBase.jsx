@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { instalados, abrir, aoMudar, sincronizar, ATRIBUICAO } from '../lib/mapaOffline'
+import { instalados, abrir, aoMudar, sincronizar, ATRIBUICAO, anotarErro } from '../lib/mapaOffline'
 
 /** Sinal de internet (muda na hora em que cai ou volta). */
 export function useOnline() {
@@ -52,16 +52,19 @@ export function MapaBase({ rl, L }) {
     let vivo = true; const camadas = []
     ;(async () => {
       window.L = window.L || L   // protomaps-leaflet usa o L global
-      const { leafletLayer } = await import('protomaps-leaflet')
+      let leafletLayer
+      try { ({ leafletLayer } = await import('protomaps-leaflet')) } catch (e) { anotarErro('carregar desenho do mapa', e); return }
       for (const id of ids) {
-        const p = await abrir(id).catch(() => null)
+        const p = await abrir(id).catch(e => { anotarErro('abrir ' + id, e); return null })
         if (!p || !vivo) continue
-        const [w, s, e, n] = pacotes[id].bbox
-        const camada = leafletLayer({
-          url: p, flavor: 'light', lang: 'pt', maxDataZoom: pacotes[id].maxzoom, maxZoom: 19,
-          bounds: L.latLngBounds([s, w], [n, e]), zIndex: ORDEM[id] || 4, attribution: ATRIBUICAO,
-        })
-        camada.addTo(map); camadas.push(camada)
+        try {
+          const [w, s, e, n] = pacotes[id].bbox
+          const camada = leafletLayer({
+            url: p, flavor: 'light', lang: 'pt', maxDataZoom: pacotes[id].maxzoom, maxZoom: 19,
+            bounds: L.latLngBounds([s, w], [n, e]), zIndex: ORDEM[id] || 4, attribution: ATRIBUICAO,
+          })
+          camada.addTo(map); camadas.push(camada)
+        } catch (e) { anotarErro('desenhar ' + id, e) }
       }
     })()
     return () => { vivo = false; camadas.forEach(c => c.remove()) }
