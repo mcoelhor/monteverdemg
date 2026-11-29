@@ -79,7 +79,8 @@ function horariosLD(b) {
 
 export default async function handler(req, res) {
   const host = String(req.headers['x-forwarded-host'] || req.headers.host || '')
-  const origem = `https://${host}`
+  // endereço oficial é o www: o resto (sem www, tocaerp.vercel.app) aponta para ele, assim o Google não vê páginas repetidas
+  const origem = /monteverdemg\.com\.br$|^tocaerp\.vercel\.app$/.test(host) ? 'https://www.monteverdemg.com.br' : `https://${host}`
   // Endereços de prévia da Vercel (um por versão) não devem aparecer no Google
   const previa = /-[a-z0-9]{8,10}-tocaerp\.vercel\.app$/.test(host)
   const pagina0 = pagina
