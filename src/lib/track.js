@@ -46,6 +46,7 @@ const recentes = new Map()
 /** kind: visita | view | tel | whatsapp | rota | site | instagram | busca | parceiro | lead */
 export function registrar(kind, { businessId = null, term = '', results = -1 } = {}) {
   if (/bot|crawl|spider|preview|headless/i.test(navigator.userAgent)) return
+  if (location.protocol === 'file:') return // cópia do site aberta do computador (teste)
   if (localStorage.getItem('mv_equipe') === '1') return // equipe não infla os números
   try { if (businessId && JSON.parse(localStorage.getItem('mv_dono') || '[]').includes(businessId)) return } catch { /* */ } // dono na própria página
   const chave = `${kind}|${businessId}|${term}`
