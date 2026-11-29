@@ -44,6 +44,7 @@ const Roteador = import.meta.env.VITE_PREVIA ? (semEndereco ? MemoryRouter : Has
 const Concierge = lazy(() => import('./pages/Concierge').then(m => ({ default: m.Concierge })))
 const Totem = lazy(() => import('./pages/Totem').then(m => ({ default: m.Totem })))
 const AdminConfig = lazy(() => import('./admin/AdminConfig').then(m => ({ default: m.AdminConfig })))
+const DivulgarEvento = lazy(() => import('./pages/DivulgarEvento').then(m => ({ default: m.DivulgarEvento })))
 const DecidirDono = lazy(() => import('./pages/DecidirDono').then(m => ({ default: m.DecidirDono })))
 const AdminEvents = lazy(() => import('./admin/AdminEvents').then(m => ({ default: m.AdminEvents })))
 import { useAdmin } from './admin/useAdmin'
@@ -148,6 +149,7 @@ export default function App() {
         <Route path="/bastidores-mv/donos" element={<AdminGuard><AdminReivindicacoes /></AdminGuard>} />
         <Route path="/meu-negocio" element={<MeuNegocio />} />
         <Route path="/decidir-dono" element={<DecidirDono />} />
+        <Route path="/eventos/novo" element={<DivulgarEvento />} />
         <Route path="/bastidores-mv/pagamentos" element={<AdminGuard><AdminPagamentos /></AdminGuard>} />
         <Route path="/bastidores-mv/leads" element={<AdminGuard><AdminLeads /></AdminGuard>} />
         <Route path="/bastidores-mv/buscas" element={<AdminGuard><AdminBuscas /></AdminGuard>} />

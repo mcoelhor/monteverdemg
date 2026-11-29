@@ -11,7 +11,7 @@ import { SLOTS } from '../lib/roteiro'
 
 // Mesmo formato do link "Enviar" do roteiro: abre o roteiro salvo direto na tela de roteiro.
 const linkRoteiro = dados => `/roteiro?r=${btoa(unescape(encodeURIComponent(JSON.stringify(dados)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}`
-const VOLTAS = ['/roteiro', '/favoritos', '/conta', '/concierge']
+const VOLTAS = ['/roteiro', '/favoritos', '/conta', '/concierge', '/eventos/novo']
 
 export function Conta() {
   const { carregando, user } = useConta()

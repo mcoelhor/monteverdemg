@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
-import { Calendar, Clock, MapPin, MessageCircle, Globe } from 'lucide-react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Calendar, Clock, MapPin, MessageCircle, Globe, CalendarPlus } from 'lucide-react'
 
 function InstagramIcon({ size = 16, className = '' }) {
   return (
@@ -46,6 +46,10 @@ export function Events() {
   return (
     <Layout largura="largo" title="Eventos" subtitle="Monte Verde e região">
       <div className="pt-3">
+        <Link to="/eventos/novo" className="mx-5 mb-3 flex items-center gap-3 rounded-[var(--raio)] bg-[var(--papel)] p-4">
+          <CalendarPlus size={22} className="shrink-0 text-[var(--musgo)]" />
+          <span className="flex-1"><span className="block text-[16px] font-bold">Tem um evento em Monte Verde?</span><span className="block text-[14px] text-[var(--leve)]">Divulgue grátis na agenda do guia</span></span>
+        </Link>
         <div className="flex gap-2 overflow-x-auto px-5 pb-2 scrollbar-hide">
           {DATE_FILTERS.map(f => (
             <button
@@ -81,7 +85,7 @@ export function Events() {
         ) : events.length === 0 ? (
           <div className="flex flex-col items-center py-16 px-8 text-center">
             <p className="text-gray-700 font-semibold">Nenhum evento neste período</p>
-            <p className="text-sm text-gray-500 mt-1">A agenda de Monte Verde está sendo montada. Tem um evento? Avise pelo menu Mais.</p>
+            <p className="text-sm text-gray-500 mt-1">Tem um evento? Toque em "Divulgue grátis" acima.</p>
           </div>
         ) : (
           <div className="grade-cards tres px-5 space-y-4 pb-4">
