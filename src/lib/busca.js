@@ -75,6 +75,11 @@ export function subsDoTermo(termo) {
   return Object.entries(pts).sort((a, b) => b[1] - a[1]).map(([s]) => s)
 }
 
+/** Endereço com as abreviações por extenso, para "avenida", "rua", "estrada" acharem "Av.", "R.", "Estr.". */
+const endereco = a => norm(a || '')
+  .replace(/(^|[\s,])av\.?\s/g, '$1avenida ').replace(/(^|[\s,])r\.\s?/g, '$1rua ')
+  .replace(/(^|[\s,])estr\.?\s/g, '$1estrada ').replace(/(^|[\s,])rod\.?\s/g, '$1rodovia ').replace(/(^|[\s,])pc?a\.?\s/g, '$1praca ')
+
 /** Pontua cada estabelecimento para o termo. Retorna só os que combinam, já com score. */
 export function buscar(lista, termo) {
   const t = norm(termo)
@@ -92,7 +97,8 @@ export function buscar(lista, termo) {
     const nome = norm(b.name)
     if (nome.includes(t)) score += 80
     else if (t.length >= 3 && tags.some(tag => tag.includes(t))) score += 40
-    else if (t.length >= 4 && norm(`${b.description} ${b.address}`).includes(t)) score += 15
+    else if (t.length >= 3 && endereco(b.address).includes(t)) score += 30 // busca por rua: "avenida", "rua das hortênsias"
+    else if (t.length >= 4 && norm(b.description || '').includes(t)) score += 15
     if (score) out.push({ ...b, score })
   }
   return out
