@@ -39,7 +39,13 @@ export function capaEvento(e) {
   if (/espetáculo|espetaculo|teatro/.test(t)) return '/eventos/natal-espetaculo.webp'
   return `/eventos/${CAPAS.includes(e.category) ? e.category : 'festival'}.webp`
 }
-const ajusta = e => ({ ...e, image: e.image_url || capaEvento(e), website: e.link || '' })
+/** Crédito da imagem quando ela vem de fora (divulgação do organizador). */
+export function creditoImagem(url = '') {
+  if (!url || url.startsWith('/') || url.includes('supabase.co/storage')) return ''
+  if (/monteverde\.org\.br|natalnasmontanhas/.test(url)) return 'Imagem: Divulgação/MOVE'
+  return 'Imagem: divulgação'
+}
+const ajusta = e => ({ ...e, image: e.image_url || capaEvento(e), website: e.link || '', credito: creditoImagem(e.image_url) })
 
 export function useEvents({ filter, category } = {}) {
   const [events, setEvents] = useState([])

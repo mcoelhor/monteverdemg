@@ -129,7 +129,10 @@ export function EventDetail() {
     <Layout title={event.title} showBack>
       <div className="pb-4">
         {event.image && (
-          <img src={event.image} alt={event.title} className="w-full h-56 object-cover" />
+          <div className="relative">
+            <img src={event.image} alt={event.title} className="w-full h-56 object-cover" />
+            {event.credito && <span className="absolute bottom-1.5 right-2 rounded bg-black/45 px-1.5 py-0.5 text-[10px] text-white">{event.credito}</span>}
+          </div>
         )}
 
         <div className="px-5 pt-5 space-y-4">

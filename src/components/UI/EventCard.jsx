@@ -38,6 +38,7 @@ export function EventCard({ event }) {
         >
           <Heart size={16} fill={isFav ? '#EF4444' : 'none'} stroke={isFav ? '#EF4444' : '#6B7280'} />
         </button>
+        {event.credito && <span className="absolute bottom-1.5 right-2 rounded bg-black/45 px-1.5 py-0.5 text-[9px] text-white">{event.credito}</span>}
         <div className="absolute bottom-3 left-3">
           <span className="bg-green-900/90 backdrop-blur-sm text-white text-xs font-semibold px-2.5 py-1 rounded-full">
             {CATEGORY_LABELS[event.category] || event.category}
