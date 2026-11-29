@@ -1,0 +1,230 @@
+[
+ {
+  "modelo": "arte",
+  "kicker": "29 de novembro de 1950",
+  "titulo": "Monte Verde faz 76 anos hoje",
+  "sub": "E ganhou um guia de bolso feito por quem conhece a vila.",
+  "foco": 0.72,
+  "legenda": "Hoje Monte Verde completa 76 anos. 🌲\n\nA história começa com Verner Grinberg, imigrante da Letônia que subiu a Mantiqueira a lombo de burro em 1938 e comprou terras que muita gente achava sem valor. O primeiro lote foi registrado em 29 de novembro de 1950, a data oficial de fundação.\n\nE o nome? É a tradução do sobrenome do fundador: em alemão, grün é verde e Berg é monte.\n\nPra comemorar, apresentamos o Monte Verde MG: um guia de bolso da vila, com onde comer, dormir e passear, quem está aberto agora e roteiro pronto. Grátis, no celular.\n\n🔗 monteverdemg.com.br (link na bio)\n\n#monteverde #monteverdemg #serradamantiqueira #camanducaia #minasgerais #turismomg"
+ },
+ {
+  "modelo": "tela",
+  "print": "1-inicio.png",
+  "kicker": "Apresentando",
+  "titulo": "Monte Verde no seu bolso",
+  "sub": "Onde comer, dormir e passear. Tudo num lugar só, grátis.",
+  "legenda": "Chegou na serra e não sabe por onde começar? 🏔️\n\nO Monte Verde MG reúne os restaurantes, pousadas, cafés, passeios e serviços da vila, com horário, telefone, WhatsApp e rota até a porta.\n\n✔️ Quem está aberto agora\n✔️ Roteiro pronto de 1, 2 ou 3 dias\n✔️ Mapa da vila\n✔️ Farmácia, posto e emergência\n\nAbra no celular: monteverdemg.com.br (link na bio). Não precisa instalar nada.\n\n#monteverde #monteverdemg #guiadeviagem #serradamantiqueira #viagemmg"
+ },
+ {
+  "modelo": "tela",
+  "print": "2-comer.png",
+  "kicker": "Comer agora",
+  "titulo": "Quem está aberto agora?",
+  "sub": "Cada lugar mostra, na hora, se está aberto ou fechado.",
+  "legenda": "Nada pior que subir a serra com fome e dar com a porta fechada. 🍽️\n\nNo guia, cada restaurante, café e pizzaria mostra se está aberto neste momento. Tem até o filtro \"Aberto agora\" pra ver só quem está atendendo.\n\nFondue, trutas, café colonial, bistrôs e bares, com WhatsApp e rota num toque.\n\n👉 monteverdemg.com.br (link na bio)\n\n#monteverde #ondecomer #fondue #monteverdemg #gastronomiamineira"
+ },
+ {
+  "modelo": "tela",
+  "print": "3-roteiro.png",
+  "kicker": "Roteiro",
+  "titulo": "Seu fim de semana, já montado",
+  "sub": "Diga quantos dias, com quem e do que gosta. O roteiro sai na hora.",
+  "legenda": "Vai passar o fim de semana em Monte Verde? 🗓️\n\nResponda três perguntas (quantos dias, com quem e do que gosta) e o guia monta um roteiro com lugares que estão abertos no dia e no horário certo.\n\nNão gostou? Toque em \"Outra sugestão\". Gostou? Mande pro grupo da viagem.\n\n👉 monteverdemg.com.br/roteiro\n\n#monteverde #roteirodeviagem #fimdesemana #monteverdemg #serradamantiqueira"
+ },
+ {
+  "modelo": "chat",
+  "kicker": "Concierge",
+  "titulo": "Pergunte como pra um amigo da vila",
+  "baloes": [
+   "Onde jantar hoje com criança?",
+   "Vou com meus pais e um cachorro. O que fazer?",
+   "E se chover?"
+  ],
+  "sub": "O concierge responde só com lugares do guia e respeita o horário de cada um.",
+  "legenda": "Tem dúvida de onde ir? Pergunte. 💬\n\nO concierge do Monte Verde MG responde do jeito que você falaria com um amigo que mora na vila: \"onde jantar com criança?\", \"tem trilha leve?\", \"e se chover?\".\n\nEle sugere só lugares do guia e confere se estão abertos no horário.\n\n👉 monteverdemg.com.br/concierge\n\n#monteverde #monteverdemg #dicasdeviagem #viagemcomcriança #petfriendly"
+ },
+ {
+  "modelo": "tela",
+  "print": "4-pagina-do-lugar.png",
+  "kicker": "Em cada lugar",
+  "titulo": "Ligar, WhatsApp e rota com um toque",
+  "sub": "Endereço, horário da semana e o caminho até a porta.",
+  "escuro": false,
+  "legenda": "Achou o lugar? Um toque e pronto. 📍\n\nCada página tem:\n📞 Ligar\n💬 WhatsApp\n🧭 Rota até a porta\n🤍 Salvar nos favoritos\n🔔 Avisar quando abrir\n\nE se algum horário ou telefone estiver errado, tem o botão \"corrigir\". A gente atualiza.\n\n👉 monteverdemg.com.br\n\n#monteverde #monteverdemg #guiadeviagem #camanducaia"
+ },
+ {
+  "modelo": "tela",
+  "print": "5-mapa.png",
+  "kicker": "Mapa",
+  "titulo": "A vila inteira no mapa",
+  "sub": "Veja o que está perto de você e trace a rota.",
+  "legenda": "Monte Verde tem muita coisa espalhada pela serra. 🗺️\n\nNo mapa do guia você vê restaurantes, pousadas, passeios e serviços, filtra por tipo e descobre o que está mais perto.\n\nDica: baixe o mapa da vila antes de subir. Na serra o sinal costuma falhar.\n\n👉 monteverdemg.com.br/mapa\n\n#monteverde #monteverdemg #mapa #serradamantiqueira"
+ },
+ {
+  "modelo": "tela",
+  "print": "6-uteis.png",
+  "kicker": "Úteis",
+  "titulo": "Precisou? Está aqui",
+  "sub": "Farmácia, posto, mercado e caixa eletrônico, com quem está aberto agora.",
+  "escuro": false,
+  "legenda": "Esqueceu o remédio? Acabou o combustível? Precisa de dinheiro? 🧾\n\nNa aba Úteis você acha farmácia, posto, mercado, caixa eletrônico, mecânico e táxi, sempre com quem está aberto primeiro.\n\nSalve o guia antes de viajar. Uma hora ele faz falta.\n\n👉 monteverdemg.com.br/uteis\n\n#monteverde #monteverdemg #dicasdeviagem #camanducaia"
+ },
+ {
+  "modelo": "tela",
+  "print": "sos.jpg",
+  "kicker": "Emergência",
+  "titulo": "Na serra, ajuda rápida",
+  "sub": "190, 192, 193 e o pronto-socorro 24 horas da vila.",
+  "legenda": "Ninguém quer precisar, mas é bom saber onde está. 🚑\n\n🚓 190 · Polícia\n🚑 192 · SAMU\n🚒 193 · Bombeiros\n\nNo guia, a página de emergência mostra o pronto-socorro 24 horas, farmácias e serviços de carro, com botão de ligar e rota.\n\n👉 monteverdemg.com.br/sos\n\n#monteverde #monteverdemg #segurança #viagemsegura"
+ },
+ {
+  "modelo": "tela",
+  "print": "trilhas.jpg",
+  "kicker": "Trilhas",
+  "titulo": "Vai fazer trilha? Agende antes",
+  "sub": "O acesso às trilhas da serra é pago e agendado.",
+  "escuro": false,
+  "legenda": "Pedra Redonda, Chapéu do Bispo... as trilhas são o melhor de Monte Verde. 🥾\n\nAntes de ir: o acesso é pago e precisa ser agendado com a MOVE (Agência de Desenvolvimento de Monte Verde). No guia estão os contatos e o link de ingressos.\n\nLeve água, protetor e saia cedo.\n\n👉 monteverdemg.com.br/trilhas\n\n#monteverde #trilhas #pedraredonda #serradamantiqueira #ecoturismo"
+ },
+ {
+  "modelo": "tela",
+  "print": "como-chegar.jpg",
+  "kicker": "Como chegar",
+  "titulo": "De São Paulo, ≈ 170 km",
+  "sub": "Todo caminho passa por Camanducaia e sobe 30 km de serra.",
+  "legenda": "Como chegar a Monte Verde 🚗\n\n📍 São Paulo: ≈ 170 km · 2h30 a 3h\n📍 Campinas: ≈ 165 km · 2h30\n📍 Belo Horizonte: ≈ 480 km · 6h\n📍 Rio de Janeiro: ≈ 480 a 560 km · 6h30 a 7h\n\nTodo caminho passa por Camanducaia (saída 918 da Fernão Dias) e sobe 30 km de serra. Tem ônibus também.\n\nPasso a passo no guia 👉 monteverdemg.com.br/como-chegar\n\n#monteverde #comochegar #fernaodias #monteverdemg"
+ },
+ {
+  "modelo": "tela",
+  "print": "epoca.jpg",
+  "kicker": "Na época",
+  "titulo": "O que novembro tem de melhor",
+  "sub": "Primavera na serra: dias claros, mata florida e menos gente.",
+  "escuro": false,
+  "legenda": "Primavera é a época secreta de Monte Verde. 🌸\n\nDias claros e amenos, mata florida e bem menos gente que no inverno: a melhor época pra trilhas.\n\nNo guia, a página \"Na época\" mostra o que vale a pena em cada mês.\n\n👉 monteverdemg.com.br/epoca\n\n#monteverde #primavera #serradamantiqueira #monteverdemg"
+ },
+ {
+  "modelo": "lista",
+  "kicker": "Antes de subir",
+  "titulo": "5 dicas pra subir a serra",
+  "itens": [
+   [
+    "Suba com o tanque cheio",
+    "São 30 km de serra desde Camanducaia."
+   ],
+   [
+    "Faróis baixos na neblina",
+    "A neblina é comum à noite e de manhã cedo."
+   ],
+   [
+    "Sem pressa",
+    "Estrada boa, mas cheia de curvas."
+   ],
+   [
+    "Salve o guia no celular",
+    "Em alguns trechos quase não tem sinal."
+   ],
+   [
+    "Chegue cedo no centro",
+    "No fim de semana, vaga na avenida é disputada."
+   ]
+  ],
+  "tam": 74,
+  "legenda": "Salve pra próxima viagem. 📌\n\n1️⃣ Suba com o tanque cheio\n2️⃣ Faróis baixos na neblina\n3️⃣ Sem pressa nas curvas\n4️⃣ Salve o guia no celular: em alguns trechos quase não tem sinal\n5️⃣ No fim de semana, chegue cedo no centro ou deixe o carro na pousada. O centrinho tem 1 km e dá pra fazer a pé\n\n👉 monteverdemg.com.br\n\n#monteverde #dicasdeviagem #serradamantiqueira #monteverdemg"
+ },
+ {
+  "modelo": "frase",
+  "kicker": "Você sabia?",
+  "grande": "grün + Berg",
+  "tamg": 150,
+  "titulo": "= verde + monte",
+  "sub": "\"Monte Verde\" é a tradução do sobrenome do fundador, Verner Grinberg.",
+  "y": 260,
+  "legenda": "De onde vem o nome Monte Verde? 🤔\n\nDo sobrenome do fundador, Verner Grinberg. Em alemão, grün quer dizer verde e Berg quer dizer monte.\n\nVerner chegou da Letônia ainda criança, em 1913, e em 1938 subiu a Mantiqueira a lombo de burro até os Campos do Jaguari. Em 1950 nascia a vila.\n\nA história completa está no guia 👉 monteverdemg.com.br/sobre\n\n#monteverde #historia #curiosidades #monteverdemg #serradamantiqueira"
+ },
+ {
+  "modelo": "arte",
+  "kicker": "Dia de chuva",
+  "titulo": "Choveu na serra? Tem programa",
+  "sub": "Fondue, chocolate quente, cafés e lojinhas. O guia mostra quem está aberto.",
+  "foco": 0.15,
+  "tam": 80,
+  "legenda": "Garoa em Monte Verde também tem seu charme. ☔\n\nIdeias pra dia de chuva:\n🫕 Fondue sem pressa\n☕ Café da tarde\n🍫 Chocolate quente\n🛍️ Lojinhas e galerias do centro\n\nPergunte ao concierge \"e se chover?\" que ele sugere lugares abertos na hora.\n\n👉 monteverdemg.com.br\n\n#monteverde #diadechuva #fondue #monteverdemg #frio"
+ },
+ {
+  "modelo": "lista",
+  "kicker": "Gastronomia",
+  "titulo": "O que comer em Monte Verde",
+  "itens": [
+   [
+    "Fondue",
+    "Queijo, carne e chocolate, o clássico da serra."
+   ],
+   [
+    "Truta",
+    "Peixe de água fria, clássico da serra."
+   ],
+   [
+    "Café colonial",
+    "Mesa farta pra tarde inteira."
+   ],
+   [
+    "Chocolate quente",
+    "Pra esquentar a caminhada no centro."
+   ]
+  ],
+  "escuro": true,
+  "numeros": false,
+  "legenda": "Subiu a serra, tem que provar. 😋\n\n🫕 Fondue\n🐟 Truta\n🥐 Café colonial\n🍫 Chocolate quente\n\nNo guia você acha quem serve cada um e quem está aberto agora.\n\n👉 monteverdemg.com.br/categoria/alimentacao\n\n#monteverde #fondue #truta #cafecolonial #gastronomia #monteverdemg"
+ },
+ {
+  "modelo": "frase",
+  "kicker": "Para quem tem negócio",
+  "titulo": "Seu lugar já pode estar no guia",
+  "sub": "Toque em \"É o dono?\" na página do seu negócio e atualize fotos, cardápio, horário e promoções. Grátis.",
+  "escuro": false,
+  "tam": 84,
+  "y": 300,
+  "legenda": "Tem restaurante, pousada, loja ou serviço em Monte Verde? 🏪\n\nSeu negócio provavelmente já está no guia. Pra assumir a página:\n\n1️⃣ Abra monteverdemg.com.br e procure seu negócio\n2️⃣ Toque em \"É o dono?\"\n3️⃣ Informe o CNPJ: a página é liberada na hora\n\nDepois é só colocar fotos, cardápio, horários e promoções. É grátis.\n\nDúvidas? WhatsApp (35) 99848-0456\n\n#monteverde #empreendedorismo #monteverdemg #turismo"
+ },
+ {
+  "modelo": "lista",
+  "kicker": "No celular",
+  "titulo": "Deixe o guia na tela inicial",
+  "itens": [
+   [
+    "Abra monteverdemg.com.br",
+    "No navegador do celular."
+   ],
+   [
+    "Toque no menu do navegador",
+    "Os três pontinhos, ou o botão de compartilhar no iPhone."
+   ],
+   [
+    "\"Adicionar à tela inicial\"",
+    "Pronto: abre como um app."
+   ]
+  ],
+  "escuro": true,
+  "legenda": "Quer o guia sempre à mão? 📲\n\n1️⃣ Abra monteverdemg.com.br no celular\n2️⃣ Toque no menu do navegador (no iPhone, no botão de compartilhar)\n3️⃣ Escolha \"Adicionar à tela inicial\"\n\nPronto: o guia abre como um app, sem ocupar espaço.\n\n#monteverde #monteverdemg #dicas #viagem"
+ },
+ {
+  "modelo": "frase",
+  "kicker": "Feito com a vila",
+  "titulo": "Viu algo errado? Corrija em um toque",
+  "sub": "Horário mudou, telefone novo, lugar fechou? Toque em \"corrigir\" na página. A gente confere e atualiza.",
+  "escuro": true,
+  "tam": 82,
+  "y": 300,
+  "legenda": "Um guia bom é um guia atualizado. 🙌\n\nSe você viu um horário errado, um telefone que mudou ou um lugar que fechou, toque em \"corrigir\" na página do lugar. A gente confere e atualiza.\n\nObrigado a quem já mandou correção!\n\n👉 monteverdemg.com.br\n\n#monteverde #monteverdemg #comunidade #camanducaia"
+ },
+ {
+  "modelo": "arte",
+  "kicker": "Compartilhe",
+  "titulo": "Mande pra quem vai subir a serra",
+  "sub": "Grátis, no celular, sem instalar nada: monteverdemg.com.br",
+  "foco": 0.95,
+  "tam": 82,
+  "legenda": "Conhece alguém que vai pra Monte Verde? 💚\n\nMarque nos comentários ou mande este post. O guia é grátis, abre no celular e ajuda a aproveitar cada hora na serra.\n\n👉 monteverdemg.com.br\n\nSiga @portalmonteverde pra dicas da vila toda semana.\n\n#monteverde #monteverdemg #serradamantiqueira #viagem #minasgerais"
+ }
+]
