@@ -1,3 +1,4 @@
+import { FAQ } from '../data/faq'
 import { BotaoConta } from '../components/BotaoConta'
 import { Logo } from '../components/UI/Logo'
 import { useEffect, useState } from 'react'
@@ -525,6 +526,17 @@ export function Home() {
           </div>
         </section>
       )}
+      <section className="mt-16 px-5" aria-labelledby="h-faq">
+        <h2 id="h-faq" className="titulo revela">Perguntas frequentes</h2>
+        <div className="mt-4 divide-y divide-black/10 rounded-[var(--raio)] bg-white px-4">
+          {FAQ.map(([q, a]) => (
+            <details key={q} className="group py-3.5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-[16px] font-bold">{q}<span className="text-xl text-[var(--musgo)] transition group-open:rotate-45">+</span></summary>
+              <p className="mt-2 text-[15px] leading-relaxed text-[#4b524c]">{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
       <div className="mt-12"><Parceiros contexto="home" /></div>
       <ParaNegocios />
       </div>

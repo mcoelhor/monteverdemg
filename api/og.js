@@ -1,6 +1,7 @@
 // Pré-renderização para robôs (WhatsApp, Google, Facebook): HTML com título, descrição,
 // imagem de prévia e dados estruturados. Pessoas continuam recebendo o app (ver vercel.json).
 import { TRILHAS } from '../src/data/trilhas.js'
+import { FAQ } from '../src/data/faq.js'
 
 const SUPA = 'https://isotmggdbtqlyvddxmpe.supabase.co'
 const KEY = 'sb_publishable_hCZZt7bF9DBiPFQnijrgmA_UF8PcrM5'
@@ -105,7 +106,7 @@ export default async function handler(req, res) {
     const ld = { '@context': 'https://schema.org', '@type': TIPO_LD[b.subcategory] || 'LocalBusiness', name: b.name, description: b.description || undefined, url, image: imagem, telephone: b.phone || undefined, address: { '@type': 'PostalAddress', streetAddress: b.address || undefined, addressLocality: b.city || 'Monte Verde', addressRegion: 'MG', addressCountry: 'BR' }, geo: b.latitude ? { '@type': 'GeoCoordinates', latitude: b.latitude, longitude: b.longitude } : undefined, openingHoursSpecification: horariosLD(b), sameAs: b.website || undefined }
     const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: cat[0] || 'Guia', item: `${origem}/categoria/${b.category}` }, { '@type': 'ListItem', position: 2, name: sub, item: `${origem}/categoria/${b.category}/${b.subcategory}` }, { '@type': 'ListItem', position: 3, name: b.name, item: url }] }
     const horas = b.hours ? '<h2>Horário</h2><ul>' + Object.entries(b.hours).map(([d, v]) => `<li>${DIAS_PT[d] || d}: ${esc(v)}</li>`).join('') + '</ul>' : ''
-    const corpo = `<img src="${esc(imagem)}" alt=""><p>${esc(sub)} · Monte Verde, MG</p><h1>${esc(b.name)}</h1>${b.description ? `<p>${esc(b.description)}</p>` : ''}<p>${esc(local)}</p>${b.phone ? `<p>Telefone: ${esc(b.phone)}</p>` : ''}${horas}`
+    const corpo = `<img src="${esc(imagem)}" alt="${esc(b.name)}, ${esc(sub)} em Monte Verde"><p>${esc(sub)} · Monte Verde, MG</p><h1>${esc(b.name)}</h1>${b.description ? `<p>${esc(b.description)}</p>` : ''}<p>${esc(local)}</p>${b.phone ? `<p>Telefone: ${esc(b.phone)}</p>` : ''}${horas}`
     html = pagina0({ titulo: `${b.name} · ${sub} em Monte Verde`, descricao, url, imagem, corpo, ld: [ld, crumbs], tipo: 'place', previa: previa || /-teste$/.test(b.slug) })
   } else if (mTrilha && (!mTrilha[1] || TRILHAS.some(t => t.slug === mTrilha[1]))) {
     const t = mTrilha[1] && TRILHAS.find(x => x.slug === mTrilha[1])
@@ -122,6 +123,15 @@ export default async function handler(req, res) {
       const corpo = `<h1>Trilhas de Monte Verde</h1><p>${esc(aviso)}</p><ul>${TRILHAS.map(x => `<li><a href="/trilhas/${x.slug}">${esc(x.nome)}</a>: ${esc(x.resumo)}</li>`).join('')}</ul>`
       html = pagina_({ titulo: 'Trilhas de Monte Verde: Pedra Redonda, Chapéu do Bispo e mais', descricao: corta(`As ${TRILHAS.length} trilhas de Monte Verde com nível, distância e tempo. ${aviso}`, 160), url, imagem: `${FOTOS}serra-mantiqueira-p.webp`, corpo, ld })
     }
+  } else if (caminho === '/eventos') {
+    const hoje = new Date(Date.now() - 3 * 36e5).toISOString().slice(0, 10)
+    const lista = await supa(`events?active=eq.true&status=eq.aprovado&or=(date_end.gte.${hoje},and(date_end.is.null,date_start.gte.${hoje}))&select=title,description,date_start,date_end,time_start,location,image_url,link&order=date_start&limit=50`)
+    const url = `${origem}/eventos`
+    const hora = t => { const m = String(t || '').match(/(\d{1,2})(?:[:h](\d{2}))?/); return m ? `T${m[1].padStart(2, '0')}:${m[2] || '00'}:00-03:00` : '' }
+    const ld = lista.map(e => ({ '@context': 'https://schema.org', '@type': 'Event', name: e.title, description: e.description || undefined, startDate: e.date_start + hora(e.time_start), endDate: e.date_end || undefined, eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', image: e.image_url || undefined, url: e.link || url, location: { '@type': 'Place', name: e.location || 'Monte Verde', address: { '@type': 'PostalAddress', streetAddress: e.location || undefined, addressLocality: 'Monte Verde', addressRegion: 'MG', addressCountry: 'BR' } } }))
+    const dt = d => d.split('-').reverse().slice(0, 2).join('/')
+    const corpo = `<h1>Eventos em Monte Verde</h1><p>Programação de Monte Verde, MG: festivais, música, feiras e o Natal nas Montanhas.</p><ul>${lista.map(e => `<li><b>${esc(e.title)}</b> · ${dt(e.date_start)}${e.time_start ? ' às ' + esc(e.time_start) : ''} · ${esc(e.location || '')}</li>`).join('')}</ul>`
+    html = pagina_({ titulo: 'Eventos em Monte Verde: agenda e programação · Monte Verde MG', descricao: corta(`Agenda de Monte Verde, MG: ${lista.slice(0, 4).map(e => e.title).join(', ')} e mais.`, 160), url, imagem: `${FOTOS}galeria-centro-p.webp`, corpo, ld })
   } else if (FIXAS[caminho]) {
     const [titulo, descricao, foto] = FIXAS[caminho]
     html = pagina_({ titulo: titulo.includes('Monte Verde MG') ? titulo : `${titulo} · Monte Verde MG`, descricao, url: `${origem}${caminho}`, imagem: `${FOTOS}${foto}-p.webp`, corpo: `<h1>${esc(titulo)}</h1><p>${esc(descricao)}</p>` })
@@ -148,9 +158,11 @@ export default async function handler(req, res) {
     res.statusCode = 404
     html = pagina_({ titulo: 'Página não encontrada · Monte Verde MG', descricao: 'Esse endereço não existe no guia.', url: origem + '/', imagem: FOTOS + 'mar-de-nuvens-p.webp', corpo: '<h1>Página não encontrada</h1>' })
   } else {
-    const corpo = `<h1>Monte Verde MG: guia e roteiro da vila na serra</h1><p>O que está aberto agora, o que fazer, onde ficar e um roteiro montado para você.</p><ul>${Object.entries(CATS).map(([k, [n, d]]) => `<li><a href="/categoria/${k}">${esc(n)}</a>: ${esc(d)}</li>`).join('')}<li><a href="/roteiro">Montar meu roteiro</a></li><li><a href="/uteis">Serviços úteis</a></li><li><a href="/ofertas">Ofertas</a></li></ul>`
-    const ld = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Monte Verde MG', url: origem, potentialAction: { '@type': 'SearchAction', target: `${origem}/busca?q={q}`, 'query-input': 'required name=q' } }
-    html = pagina_({ titulo: 'Monte Verde MG · guia e roteiro da vila na serra', descricao: 'Monte Verde, MG: onde comer agora, o que fazer, onde ficar e um roteiro montado para você. Guia local com horários reais.', url: origem + '/', imagem: `${FOTOS}mar-de-nuvens-p.webp`, corpo, ld })
+    const corpo = `<h1>Monte Verde MG: guia e roteiro da vila na serra</h1><p>O que está aberto agora, o que fazer, onde ficar e um roteiro montado para você.</p><ul>${Object.entries(CATS).map(([k, [n, d]]) => `<li><a href="/categoria/${k}">${esc(n)}</a>: ${esc(d)}</li>`).join('')}<li><a href="/roteiro">Montar meu roteiro</a></li><li><a href="/uteis">Serviços úteis</a></li><li><a href="/ofertas">Ofertas</a></li><li><a href="/eventos">Eventos</a></li></ul>`
+    const ld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Monte Verde MG', url: origem, potentialAction: { '@type': 'SearchAction', target: `${origem}/busca?q={q}`, 'query-input': 'required name=q' } },
+      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }]
+    const faq = `<h2>Perguntas frequentes</h2>${FAQ.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('')}`
+    html = pagina_({ titulo: 'Monte Verde MG · guia e roteiro da vila na serra', descricao: 'Monte Verde, MG: onde comer agora, o que fazer, onde ficar e um roteiro montado para você. Guia local com horários reais.', url: origem + '/', imagem: `${FOTOS}mar-de-nuvens-p.webp`, corpo: corpo + faq, ld })
   }
   res.setHeader('Content-Type', 'text/html; charset=utf-8')
   res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=86400')

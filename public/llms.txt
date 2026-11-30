@@ -1,0 +1,25 @@
+# Monte Verde MG
+
+> Guia local de Monte Verde, distrito de Camanducaia (MG), a 1.554 m na Serra da Mantiqueira. Restaurantes, pousadas, passeios, comércio e serviços com horário, telefone, WhatsApp e rota, mais agenda de eventos, trilhas e um roteiro montado para cada visitante.
+
+Site: https://www.monteverdemg.com.br
+
+## Páginas principais
+- [Início](https://www.monteverdemg.com.br/): o que está aberto agora e o que fazer
+- [Comer](https://www.monteverdemg.com.br/categoria/alimentacao): restaurantes, fondue, cafés, pizzarias e bares
+- [Ficar](https://www.monteverdemg.com.br/categoria/hospedagem): pousadas, hotéis e chalés
+- [Fazer](https://www.monteverdemg.com.br/categoria/turismo): passeios, trilhas, parques e aventura
+- [Comprar](https://www.monteverdemg.com.br/categoria/compras): mercados, artesanato e lembranças
+- [Serviços úteis](https://www.monteverdemg.com.br/uteis): farmácia, posto, caixa eletrônico, mecânico e emergência
+- [Eventos](https://www.monteverdemg.com.br/eventos): agenda da vila, incluindo o Natal nas Montanhas
+- [Trilhas](https://www.monteverdemg.com.br/trilhas): Pedra Redonda, Chapéu do Bispo e outras, com nível e distância
+- [Como chegar](https://www.monteverdemg.com.br/como-chegar): rotas de São Paulo, Campinas, BH e Rio
+- [Época do ano](https://www.monteverdemg.com.br/epoca): o que ver em cada mês
+- [História](https://www.monteverdemg.com.br/sobre): Verner Grinberg e a fundação da vila em 1950
+- [Roteiro](https://www.monteverdemg.com.br/roteiro): roteiro por dia com lugares abertos
+
+## Para negócios
+- [Anuncie](https://www.monteverdemg.com.br/anuncie): cadastro grátis e planos de destaque
+
+## Mapa do site
+- [sitemap.xml](https://www.monteverdemg.com.br/sitemap.xml)
