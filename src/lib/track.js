@@ -3,7 +3,7 @@ import { supabase } from './supabase'
 // Contagem anônima de cliques e visitas. Sem IP, sem cadastro:
 // o "visitante" é um código aleatório que muda todo dia, só para contar pessoas únicas.
 
-function visitante() {
+export function visitante() {
   const hoje = new Date().toISOString().slice(0, 10)
   try {
     const salvo = JSON.parse(localStorage.getItem('mv_vis') || 'null')

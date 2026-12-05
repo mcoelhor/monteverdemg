@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import Jornadas from './Jornadas'
 import { useNavigate } from 'react-router-dom'
 import { MessageCircle, X } from 'lucide-react'
 import { AdminLayout } from './AdminLayout'
@@ -189,6 +190,7 @@ export function AdminDashboard() {
   const [origens, setOrigens] = useState(null)
   const [aberto, setAberto] = useState(null)
   const [det, setDet] = useState(null)
+  const [jornadas, setJornadas] = useState(false)
   const ver = (titulo, kinds) => () => setDet({ titulo, kinds })
 
   useEffect(() => {
@@ -221,6 +223,10 @@ export function AdminDashboard() {
         {PERIODOS.map(([d, r]) => <button key={d} onClick={() => setDias(d)} className={`chip ${dias === d ? 'ativo' : ''}`}>{r}</button>)}
       </div>
 
+      <button onClick={() => setJornadas(true)} className="mb-2 flex w-full items-center justify-between rounded-[var(--raio)] bg-[var(--verde)] px-4 py-3.5 text-left text-white">
+        <span><span className="block text-[15px] font-bold">Como foi cada visita</span><span className="block text-xs opacity-80">de onde veio, o que viu, o que perguntou ao concierge, se virou contato</span></span>
+        <span className="text-xl">→</span>
+      </button>
       <div className="grid grid-cols-2 gap-2">
         <Kpi rotulo="Visitas" valor={k.visitas} sub="uma por aparelho por dia · ver origens" onClick={ver('Visitas', ['visita'])} />
         <Kpi rotulo="Leads aguardando" valor={k.leads} sub="toque para responder" onClick={() => navigate('/bastidores-mv/leads')} />
@@ -284,6 +290,7 @@ export function AdminDashboard() {
         </section>
       )}
 
+      {jornadas && <Jornadas dias={dias} nomePagina={nomePagina} onClose={() => setJornadas(false)} />}
       {det && <Detalhe {...det} dias={dias} onClose={() => setDet(null)} />}
       {aberto && <Relatorio r={aberto} dias={dias} onClose={() => setAberto(null)} />}
     </AdminLayout>

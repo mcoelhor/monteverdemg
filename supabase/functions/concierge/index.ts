@@ -123,7 +123,7 @@ Deno.serve(async (req) => {
   if (req.method === 'GET') return json({ ativo: !!Deno.env.get('GEMINI_API_KEY') }, 200, { ...h, 'Cache-Control': 'public, max-age=300' })
   if (req.method !== 'POST') return json({ erro: 'metodo' }, 405, h)
 
-  let b: { mensagens?: { role: string; text: string }[]; visitante?: string }
+  let b: { mensagens?: { role: string; text: string }[]; visitante?: string; dia?: string }
   try { b = await req.json() } catch { return json({ erro: 'json' }, 400, h) }
   const conversa = (Array.isArray(b.mensagens) ? b.mensagens : [])
     .filter(m => m && typeof m.text === 'string' && m.text.trim())
@@ -161,6 +161,12 @@ Deno.serve(async (req) => {
     // Se algum slug escapar para o texto, troca pelo nome do lugar
     let texto = String(r.texto || '').slice(0, 1500)
     for (const [slug, nome] of [...g.nomes].sort((a, z) => z[0].length - a[0].length)) if (texto.includes(slug)) texto = texto.split(slug).join(nome)
+    // Guarda a pergunta e a resposta (anônimas, ligadas só ao código diário das estatísticas) para o painel; some em 90 dias.
+    const citados = [...new Set([...lugares.map(l => l.slug), ...dias.flatMap(d => d.paradas.map(p => p.slug)).filter(Boolean)])]
+    const salvar = db.from('concierge_conversas').insert({ visitante: String(b.dia || '').replace(/[^0-9]/g, '').slice(0, 20) || null, pergunta: conversa[conversa.length - 1].text.slice(0, 600), resposta: texto.slice(0, 1500), lugares: citados.slice(0, 12) })
+      .then(() => db.from('concierge_conversas').delete().lt('criado_em', new Date(Date.now() - 90 * 864e5).toISOString()))
+      .then(() => {}, e => console.error('conversa', String(e)))
+    ;(globalThis as { EdgeRuntime?: { waitUntil(p: Promise<unknown>): void } }).EdgeRuntime?.waitUntil(salvar)
     return json({ texto, lugares, dias, sugestoes: (r.sugestoes || []).slice(0, 3).map(s => String(s).slice(0, 60)) }, 200, h)
   } catch (e) {
     console.error('gemini', String(e).slice(0, 500))

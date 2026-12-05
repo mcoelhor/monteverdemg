@@ -1,3 +1,4 @@
+import { visitante as visitanteDoDia } from '../lib/track'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowUp, Loader2, MapPin, RotateCcw, Sparkles, Route as RouteIcon, Bookmark, Check, Navigation } from 'lucide-react'
@@ -60,7 +61,7 @@ export function Concierge() {
     try {
       const r = await fetch(FUNCAO, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ visitante: visitante(), mensagens: nova.map(m => ({ role: m.role, text: m.text })) }),
+        body: JSON.stringify({ visitante: visitante(), dia: visitanteDoDia(), mensagens: nova.map(m => ({ role: m.role, text: m.text })) }),
       })
       const d = await r.json().catch(() => ({}))
       if (!r.ok) { const e = new Error(d.erro || 'O concierge não respondeu agora.'); e.teto = r.status === 429; throw e }
