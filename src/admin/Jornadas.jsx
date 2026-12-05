@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { X, Search, MessageCircle, Phone, MapPin, Sparkles, Eye, MousePointerClick, LogIn } from 'lucide-react'
+import { X, Download, Search, MessageCircle, Phone, MapPin, Sparkles, Eye, MousePointerClick, LogIn } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 
 // "Como foi cada visita": junta tudo o que um aparelho fez no dia (de onde veio, páginas,
@@ -96,6 +96,23 @@ function resumo(v, nomes) {
   return `${partes.join(', ')} ${fim}.`
 }
 
+/** Planilha (CSV que abre no Excel): uma linha por passo de cada visita. */
+function exportar(lista, filtro) {
+  const cel = v => `"${String(v ?? '').replace(/"/g, '""').replace(/\s+/g, ' ').trim()}"`
+  const linhas = [['Visita', 'Data', 'Hora', 'Origem', 'Entrou por', 'Minutos', 'Virou contato', 'Usou concierge', 'Hora do passo', 'Passo', 'Detalhe', 'Resposta do concierge', 'Lugares indicados']]
+  lista.forEach((v, i) => {
+    const base = [i + 1, new Date(v.inicio).toLocaleDateString('pt-BR'), hora(v.inicio), v.origem, v.entrada, v.minutos, v.contatos.length ? 'sim' : 'não', v.concierge ? 'sim' : 'não']
+    if (!v.linha.length) linhas.push([...base, '', '', '', '', ''])
+    for (const p of v.linha) linhas.push([...base, hora(p.em), p.texto, p.extra || '', p.conversa?.resposta || '', (p.conversa?.lugares || []).join(', ')])
+  })
+  const csv = '\ufeff' + linhas.map(l => l.map(cel).join(';')).join('\r\n')
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
+  a.download = `visitas-monteverdemg-${filtro}-${new Date().toISOString().slice(0, 10)}.csv`
+  document.body.appendChild(a); a.click(); a.remove()
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000)
+}
+
 const FILTROS = [
   ['todas', 'Todas'], ['contato', 'Viraram contato'], ['concierge', 'Usaram o concierge'],
   ['google', 'Vieram do Google'], ['social', 'Instagram/Facebook'], ['nada', 'Buscaram e não acharam'],
@@ -151,7 +168,10 @@ export default function Jornadas({ dias, nomePagina, onClose }) {
             <h3 className="text-lg font-bold">Como foi cada visita</h3>
             <p className="text-xs text-[#626a63]">Cada cartão é um aparelho em um dia, sem nome. Toque para ver o passo a passo.</p>
           </div>
-          <button onClick={onClose} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--creme)]" aria-label="Fechar"><X size={16} /></button>
+          <div className="flex shrink-0 gap-1.5">
+            <button onClick={() => exportar(lista, filtro)} disabled={!lista.length} className="flex h-9 items-center gap-1.5 rounded-xl bg-[var(--creme)] px-3 text-xs font-semibold disabled:opacity-40" title="Baixar planilha"><Download size={15} />Exportar</button>
+            <button onClick={onClose} className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--creme)]" aria-label="Fechar"><X size={16} /></button>
+          </div>
         </div>
 
         {dados && (
