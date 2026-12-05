@@ -27,7 +27,11 @@ function passo(r, nomes, nomePagina) {
   switch (r.kind) {
     case 'pagina': return { icone: Eye, texto: `Abriu ${nomePagina(r.term || r.path || '/')}` }
     case 'view': return { icone: Eye, texto: `Viu a página de ${lugar}` }
-    case 'busca': return { icone: Search, texto: `Buscou “${r.term}”`, extra: r.results === 0 ? 'não achou nada' : r.results > 0 ? `${r.results} resultados` : '', alerta: r.results === 0 }
+    case 'busca':
+      // o concierge e o roteiro também registram o pedido como busca
+      if (/^concierge:/i.test(r.term || '')) return { icone: Sparkles, texto: `Perguntou ao concierge: “${r.term.slice(10)}”` }
+      if (/^roteiro:/i.test(r.term || '')) { const [, d, q, g] = r.term.split(':'); return { icone: Sparkles, texto: `Montou um roteiro: ${String(d || '').replace('d', ' dia(s)')}${q ? ', ' + q : ''}${g ? ', ' + g.replace(/\+/g, ' e ') : ''}` } }
+      return { icone: Search, texto: `Buscou “${r.term}”`, extra: r.results === 0 ? 'não achou nada' : r.results > 0 ? `${r.results} resultados` : '', alerta: r.results === 0 }
     case 'whatsapp': return { icone: MessageCircle, texto: `Chamou no WhatsApp: ${lugar}`, forte: true }
     case 'tel': return { icone: Phone, texto: `Ligou para ${lugar}`, forte: true }
     case 'rota': return { icone: MapPin, texto: `Pediu a rota até ${lugar}`, forte: true }
@@ -70,14 +74,15 @@ function montar(linhas, conversas, nomes, nomePagina) {
     const inicio = visita?.created_at || linha[0]?.em
     const fim = linha[linha.length - 1]?.em || inicio
     const contatos = g.eventos.filter(e => CONTATO.includes(e.kind))
-    const semResultado = g.eventos.filter(e => e.kind === 'busca' && e.results === 0)
+    const semResultado = g.eventos.filter(e => e.kind === 'busca' && e.results === 0 && !/^(concierge|roteiro):/i.test(e.term || ''))
+    const usouConcierge = g.conversas.length + g.eventos.filter(e => e.kind === 'busca' && /^concierge:/i.test(e.term || '')).length
     return {
       id: g.id, inicio, fim, linha,
       origem: visita ? origemTexto(visita.term, visita.source) : 'origem não registrada',
       origemBruta: String(visita?.term || '').toLowerCase(),
       app: /app/.test(visita?.source || '') ? visita.source : '',
       entrada: linha.find(p => p.texto.startsWith('Abriu') || p.texto.startsWith('Viu'))?.texto.replace(/^Abriu |^Viu a página de /, '') || '',
-      contatos, semResultado, concierge: g.conversas.length,
+      contatos, semResultado, concierge: usouConcierge,
       minutos: Math.max(0, Math.round((new Date(fim) - new Date(inicio)) / 60000)),
     }
   }).filter(v => v.linha.length).sort((a, b) => new Date(b.inicio) - new Date(a.inicio))
